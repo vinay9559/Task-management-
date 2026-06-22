@@ -23,6 +23,7 @@ export const TaskProvider = ({ children }) => {
       const res = await taskApi.getTasks(params);
       setTasks(res.data);
     } catch (err) {
+      console.error(err);
       toast.error('Failed to load tasks');
     } finally {
       setLoading(false);
@@ -74,6 +75,7 @@ export const TaskProvider = ({ children }) => {
       toast.success('Task deleted');
       return { success: true };
     } catch (err) {
+      console.error(err);
       toast.error('Failed to delete task');
       return { success: false };
     }
@@ -84,6 +86,7 @@ export const TaskProvider = ({ children }) => {
       const res = await taskApi.toggleTaskStatus(id);
       setTasks((prev) => prev.map((t) => (t._id === id ? res.data : t)));
     } catch (err) {
+      console.error(err);
       toast.error('Failed to update task status');
     }
   }, []);

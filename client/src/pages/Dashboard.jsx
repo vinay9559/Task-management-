@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useAuth } from '../../context/AuthContext';
-import { useTasks } from '../../context/TaskContext';
-import TaskList from '../../components/Tasks/TaskList';
-import TaskFilters from '../../components/Tasks/TaskFilters';
-import TaskForm from '../../components/Tasks/TaskForm';
+import { useAuth } from '../context/AuthContext';
+import { useTasks } from '../context/TaskContext';
+import TaskList from '../components/Tasks/TaskList';
+import TaskFilters from '../components/Tasks/TaskFilters';
+import TaskForm from '../components/Tasks/TaskForm';
 
 const StatCard = ({ icon, value, label, colorClass, delay }) => (
   <div className="stat-card" style={{ animationDelay: delay }}>

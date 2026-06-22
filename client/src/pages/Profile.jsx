@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useAuth } from '../../context/AuthContext';
-import { getInitials } from '../../utils/helpers';
+import { useAuth } from '../context/AuthContext';
+import { getInitials } from '../utils/helpers';
 import { format } from 'date-fns';
 
 const Profile = () => {
