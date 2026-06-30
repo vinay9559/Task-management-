@@ -31,6 +31,7 @@ const TaskFilters = () => {
         <option value="todo">📝 To Do</option>
         <option value="in-progress">🔄 In Progress</option>
         <option value="done">✅ Done</option>
+        <option value="overdue">⚠️ Overdue</option>
       </select>
 
       <select

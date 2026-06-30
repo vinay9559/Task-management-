@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Logo from '../components/UI/Logo';
 
 const Register = () => {
   const { register, loading } = useAuth();
@@ -38,8 +39,7 @@ const Register = () => {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-logo">
-          <div className="auth-logo-icon">✅</div>
-          <span className="auth-logo-text">TaskFlow</span>
+          <Logo showSubtitle={true} />
         </div>
 
         <h1 className="auth-title">Create your account</h1>

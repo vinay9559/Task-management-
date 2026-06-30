@@ -9,7 +9,14 @@ const getTasks = asyncHandler(async (req, res) => {
 
   const filter = { user: req.user._id };
 
-  if (status && status !== 'all') filter.status = status;
+  if (status && status !== 'all') {
+    if (status === 'overdue') {
+      filter.status = { $ne: 'done' };
+      filter.dueDate = { $lt: new Date() };
+    } else {
+      filter.status = status;
+    }
+  }
   if (priority && priority !== 'all') filter.priority = priority;
   if (category && category !== 'all') filter.category = category;
   if (search) {

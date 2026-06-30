@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { TaskProvider } from './context/TaskContext';
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import Navbar from './components/Layout/Navbar';
+import NotificationService from './components/Notifications/NotificationService';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
@@ -14,9 +15,16 @@ const AppLayout = ({ children, theme, onToggleTheme }) => {
   const { isAuthenticated } = useAuth();
   return (
     <div className="app-layout">
+      <div className="ambient-bg" />
       <div className="main-content">
-        {isAuthenticated && <Navbar theme={theme} onToggleTheme={onToggleTheme} />}
-        {children}
+        {isAuthenticated && (
+          <TaskProvider>
+            <Navbar theme={theme} onToggleTheme={onToggleTheme} />
+            <NotificationService />
+            {children}
+          </TaskProvider>
+        )}
+        {!isAuthenticated && children}
       </div>
     </div>
   );
@@ -34,9 +42,7 @@ const AppRoutes = ({ theme, onToggleTheme }) => {
           path="/dashboard"
           element={
             <ProtectedRoute>
-              <TaskProvider>
-                <Dashboard />
-              </TaskProvider>
+              <Dashboard />
             </ProtectedRoute>
           }
         />

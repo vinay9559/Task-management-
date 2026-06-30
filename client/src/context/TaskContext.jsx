@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useCallback, useEffect } from 'rea
 import * as taskApi from '../api/taskApi';
 import toast from 'react-hot-toast';
 import { useAuth } from './AuthContext';
+import { triggerConfetti } from '../utils/confetti';
 
 const TaskContext = createContext(null);
 
@@ -85,6 +86,9 @@ export const TaskProvider = ({ children }) => {
     try {
       const res = await taskApi.toggleTaskStatus(id);
       setTasks((prev) => prev.map((t) => (t._id === id ? res.data : t)));
+      if (res.data.status === 'done') {
+        triggerConfetti();
+      }
     } catch (err) {
       console.error(err);
       toast.error('Failed to update task status');

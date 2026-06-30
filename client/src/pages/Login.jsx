@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Logo from '../components/UI/Logo';
 
 const Login = () => {
   const { login, loading } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [form, setForm] = useState({ email: 'vinay@test.com', password: 'password123' });
   const [showPass, setShowPass] = useState(false);
   const [errors, setErrors] = useState({});
 
@@ -34,8 +35,7 @@ const Login = () => {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-logo">
-          <div className="auth-logo-icon">✅</div>
-          <span className="auth-logo-text">TaskFlow</span>
+          <Logo showSubtitle={true} />
         </div>
 
         <h1 className="auth-title">Welcome back</h1>

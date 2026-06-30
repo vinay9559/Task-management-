@@ -2,6 +2,9 @@ import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getInitials } from '../../utils/helpers';
+import NotificationBell from '../Notifications/NotificationBell';
+import ProgressRing from '../UI/ProgressRing';
+import Logo from '../UI/Logo';
 
 const Navbar = ({ theme, onToggleTheme }) => {
   const { user, logout } = useAuth();
@@ -28,11 +31,16 @@ const Navbar = ({ theme, onToggleTheme }) => {
   return (
     <nav className="navbar">
       <Link to="/dashboard" className="navbar-brand">
-        <div className="navbar-logo-icon">✅</div>
-        <span className="navbar-logo-text">TaskFlow</span>
+        <Logo size="sm" />
       </Link>
 
       <div className="navbar-actions">
+        {/* Progress Ring */}
+        <ProgressRing />
+
+        {/* Notification Bell */}
+        <NotificationBell />
+
         <button
           className="theme-toggle"
           onClick={onToggleTheme}
